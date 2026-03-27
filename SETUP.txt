@@ -1,0 +1,67 @@
+# StudyAI — Setup Instructions
+============================================================
+
+## Step 1 — Open In VS Code
+Open the "studyai" folder in VS Code (File > Open Folder > select studyai)
+
+============================================================
+## Step 2 — Set Up Backend
+
+Open a terminal in VS Code (Ctrl + `)
+
+Run these commands ONE AT A TIME:
+
+  cd backend
+  python -m venv venv
+  venv\Scripts\activate
+  pip install -r requirements.txt
+
+Then create your .env file:
+  copy .env.example .env
+
+Open .env and fill in your GROQ_API_KEY (it's already in there from before).
+Everything else can stay as default for local development.
+
+============================================================
+## Step 3 — Set Up Frontend
+
+Open a SECOND terminal in VS Code, then run:
+
+  cd frontend
+  npm install
+
+============================================================
+## Step 4 — Start The App
+
+Terminal 1 (backend):
+  cd backend
+  venv\Scripts\activate
+  uvicorn app.main:app --reload
+
+Terminal 2 (frontend):
+  cd frontend
+  npm run dev
+
+Then open: http://localhost:3000
+
+============================================================
+## What Works Now
+
+✅ Home dashboard (Editorial Dark)
+✅ Study Space (AI chat with slides)
+✅ LAMLA summaries (locked for guests)
+✅ Practice questions (locked for guests)
+✅ 21 themes
+✅ Create account / Log in
+✅ Stay logged in for 30 days automatically
+✅ Lock overlay for guests on LAMLA & Practice
+
+============================================================
+## Notes
+
+- The SQLite database (studyai.db) is created automatically on first run
+- Emails (verification, password reset) print to the terminal console locally
+  You need a Resend API key for real emails — get one free at resend.com
+- LibreOffice must be installed for PPTX conversion to work
+
+============================================================

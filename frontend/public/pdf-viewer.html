@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf_viewer.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #404040; font-family: sans-serif; overflow-x: hidden; }
+
+    #toolbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(22,22,22,0.95);
+      backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; padding: 6px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    #toolbar button {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: white; border-radius: 6px;
+      width: 28px; height: 28px; font-size: 16px;
+      cursor: pointer; display: flex; align-items: center;
+      justify-content: center; transition: background 0.15s;
+    }
+    #toolbar button:hover { background: rgba(255,255,255,0.22); }
+    #zoom-label {
+      color: rgba(255,255,255,0.75); font-size: 12px;
+      min-width: 42px; text-align: center; font-weight: 600;
+    }
+
+    #viewer { display: flex; flex-direction: column; align-items: center; padding: 16px; gap: 14px; }
+
+    .page-wrapper {
+      position: relative;
+      background: white;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.55);
+    }
+    canvas { display: block; }
+
+    /* PDF.js official text layer styles override */
+    .textLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 1;
+  line-height: 1;
+  pointer-events: auto;
+}
+.textLayer span {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+.textLayer span::selection {
+  background: rgba(59, 130, 246, 0.45);
+  color: transparent;
+}
+    .textLayer .highlight {
+      background: rgba(255, 200, 0, 0.3);
+      border-radius: 2px;
+    }
+
+    #loading { color: rgba(255,255,255,0.7); font-size: 14px; padding: 40px; text-align: center; }
+    #error   { color: #f87171; font-size: 14px; padding: 40px; text-align: center; display: none; }
+
+    /* Selection tooltip inside viewer */
+    #sel-tooltip {
+      position: fixed;
+      z-index: 999;
+      display: none;
+      background: rgba(22,22,22,0.97);
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 10px;
+      padding: 5px;
+      gap: 4px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+      flex-direction: row;
+    }
+    #sel-tooltip button {
+      display: flex; align-items: center; gap: 5px;
+      padding: 6px 13px; border-radius: 7px;
+      font-size: 12px; font-weight: 700;
+      cursor: pointer; border: none; font-family: sans-serif;
+      white-space: nowrap; transition: opacity 0.15s;
+    }
+    #sel-tooltip button:hover { opacity: 0.82; }
+    #btn-ask  { background: rgba(99,102,241,0.18); border: 1px solid rgba(99,102,241,0.35) !important; color: #818cf8; }
+    #btn-note { background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3)  !important; color: #34d399; }
+  </style>
+</head>
+<body>
+
+  <div id="toolbar">
+    <button id="btn-out" title="Zoom out">−</button>
+    <span id="zoom-label">100%</span>
+    <button id="btn-in"  title="Zoom in">+</button>
+    <button id="btn-fit" style="width:auto;padding:0 10px;font-size:11px;font-weight:600;border-radius:6px;">Fit</button>
+  </div>
+
+  <div id="loading">Loading PDF…</div>
+  <div id="error"></div>
+  <div id="viewer"></div>
+
+  <!-- In-viewer selection tooltip -->
+  <div id="sel-tooltip">
+    <button id="btn-ask">💬 Ask AI</button>
+    <button id="btn-note">📌 Add to Notes</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf_viewer.min.js"></script>
+  <script>
+    const params  = new URLSearchParams(window.location.search)
+    const url     = params.get('url')
+    const QUALITY = 2.5
+    let zoomLevel = 1.0
+    let pdfDoc    = null
+    let lastSelectedText = ''
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
+
+    if (!url) {
+      document.getElementById('loading').style.display = 'none'
+      showError('No PDF URL provided')
+    } else {
+      pdfjsLib.getDocument({ url, withCredentials: false }).promise
+        .then(pdf => {
+          pdfDoc = pdf
+          document.getElementById('loading').style.display = 'none'
+          renderAll()
+        })
+        .catch(err => {
+          document.getElementById('loading').style.display = 'none'
+          showError('Error: ' + err.message)
+        })
+    }
+
+    function showError(msg) {
+      const el = document.getElementById('error')
+      el.style.display = 'block'
+      el.textContent   = msg
+    }
+
+    async function renderAll() {
+      const viewer = document.getElementById('viewer')
+      viewer.innerHTML = ''
+      for (let i = 1; i <= pdfDoc.numPages; i++) {
+        await renderPage(i, viewer)
+      }
+    }
+
+    async function renderPage(pageNum, container) {
+  const page      = await pdfDoc.getPage(pageNum)
+  const viewWidth = (window.innerWidth - 32) * zoomLevel
+  const baseVP    = page.getViewport({ scale: 1 })
+
+  // One scale for both canvas and text layer — no QUALITY split
+  const scale     = viewWidth / baseVP.width
+  const hiScale   = scale * QUALITY
+  const viewport  = page.getViewport({ scale })
+  const hiVP      = page.getViewport({ scale: hiScale })
+
+  const wrapper     = document.createElement('div')
+  wrapper.className = 'page-wrapper'
+  wrapper.style.width  = viewport.width  + 'px'
+  wrapper.style.height = viewport.height + 'px'
+
+  // Canvas renders at high quality but displays at normal size
+  const canvas        = document.createElement('canvas')
+  canvas.width        = hiVP.width
+  canvas.height       = hiVP.height
+  canvas.style.width  = viewport.width  + 'px'
+  canvas.style.height = viewport.height + 'px'
+
+  await page.render({
+    canvasContext: canvas.getContext('2d'),
+    viewport: hiVP,
+    intent: 'print'
+  }).promise
+
+  // Append canvas first — so visual content always shows even if text layer fails
+  wrapper.appendChild(canvas)
+  container.appendChild(wrapper)
+
+  // Text layer (selectable text) — non-fatal if it fails
+  const textDiv     = document.createElement('div')
+  textDiv.className = 'textLayer'
+
+  try {
+    const textContent = await page.getTextContent()
+    await pdfjsLib.renderTextLayer({
+      textContentSource: textContent,
+      container: textDiv,
+      viewport: viewport,
+      textDivs: [],
+    }).promise
+    wrapper.appendChild(textDiv)
+  } catch (e) {
+    console.warn('Text layer skipped:', e)
+  }
+}
+
+    // ── Zoom ──────────────────────────────────────────────
+    function setZoom(z) {
+      zoomLevel = Math.min(Math.max(z, 0.4), 3.0)
+      document.getElementById('zoom-label').textContent = Math.round(zoomLevel * 100) + '%'
+      if (pdfDoc) renderAll()
+    }
+    document.getElementById('btn-in' ).addEventListener('click', () => setZoom(zoomLevel + 0.25))
+    document.getElementById('btn-out').addEventListener('click', () => setZoom(zoomLevel - 0.25))
+    document.getElementById('btn-fit').addEventListener('click', () => setZoom(1.0))
+    document.addEventListener('wheel', e => {
+      if (!e.ctrlKey) return
+      e.preventDefault()
+      setZoom(zoomLevel + (e.deltaY < 0 ? 0.1 : -0.1))
+    }, { passive: false })
+
+    // ── In-viewer tooltip ─────────────────────────────────
+    const tooltip = document.getElementById('sel-tooltip')
+
+    document.addEventListener('mouseup', () => {
+      setTimeout(() => {
+        const sel  = window.getSelection()
+        const text = sel?.toString().trim()
+        if (!text || text.length < 2) { hideTooltip(); return }
+        lastSelectedText = text
+        const rect = sel.getRangeAt(0).getBoundingClientRect()
+        tooltip.style.display = 'flex'
+        tooltip.style.left = Math.max(4, rect.left + rect.width / 2 - tooltip.offsetWidth / 2) + 'px'
+        tooltip.style.top  = (rect.top - 52) + 'px'
+      }, 10)
+    })
+
+    document.addEventListener('mousedown', e => {
+      if (!e.target.closest('#sel-tooltip')) hideTooltip()
+    })
+
+    function hideTooltip() {
+      tooltip.style.display = 'none'
+      lastSelectedText = ''
+    }
+
+    document.getElementById('btn-ask').addEventListener('click', () => {
+      if (!lastSelectedText) return
+      window.parent.postMessage({ type: 'pdf-ask-ai', text: lastSelectedText }, '*')
+      hideTooltip()
+      window.getSelection()?.removeAllRanges()
+    })
+
+    document.getElementById('btn-note').addEventListener('click', () => {
+      if (!lastSelectedText) return
+      window.parent.postMessage({ type: 'pdf-add-note', text: lastSelectedText }, '*')
+      hideTooltip()
+      window.getSelection()?.removeAllRanges()
+    })
+  </script>
+</body>
+</html>

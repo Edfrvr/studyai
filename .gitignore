@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg
+*.egg-info/
+dist/
+build/
+.env
+venv/
+.venv/
+backend/venv/
+
+# Database / uploads (local dev only)
+studyai.db
+uploads/
+uploads_original/
+chroma_db/
+
+# Node
+node_modules/
+frontend/node_modules/
+.next/
+frontend/.next/
+out/
+.env.local
+frontend/.env.local
+.env.production
+npm-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Debug / test artefacts
+*.log
+test_result.txt
+test_*.py
+test_*.ps1
+test_*.bat
+dump.py
+CODEBASE_DUMP.md
+FINAL_PART_A.md
+FINAL_PART_B.md

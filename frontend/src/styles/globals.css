@@ -1,0 +1,407 @@
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── DARK THEME ── */
+html.theme-dark {
+  --bg:         #080a0f;
+  --bg-sidebar: #0d0f17;
+  --bg-card:    #111827;
+  --bg-hover:   #1f2937;
+  --border:     rgba(255,255,255,0.07);
+  --txt:        #f9fafb;
+  --txt2:       #9ca3af;
+  --txt3:       #4b5563;
+  --accent:     #3b82f6;
+  --accent2:    #8b5cf6;
+  --soft:       rgba(59,130,246,0.12);
+  --pop:        #161928;
+}
+
+/* ── PINK THEME ── */
+html.theme-pink {
+  --bg:         #0f0a14;
+  --bg-sidebar: #1a0d22;
+  --bg-card:    #221330;
+  --bg-hover:   #2d1840;
+  --border:     rgba(236,72,153,0.2);
+  --txt:        #fdf4ff;
+  --txt2:       #d8b4fe;
+  --txt3:       #9333ea;
+  --accent:     #ec4899;
+  --accent2:    #a855f7;
+  --soft:       rgba(236,72,153,0.15);
+  --pop:        #1f1030;
+}
+
+/* ── ROSE GOLD ── */
+html.theme-rosegold {
+  --bg:         #1a0a0d;
+  --bg-sidebar: #220d12;
+  --bg-card:    #2d1018;
+  --bg-hover:   #3d1520;
+  --border:     rgba(251,113,133,0.18);
+  --txt:        #fff1f3;
+  --txt2:       #fda4af;
+  --txt3:       #f43f5e;
+  --accent:     #f43f5e;
+  --accent2:    #fb923c;
+  --soft:       rgba(244,63,94,0.12);
+  --pop:        #250f14;
+}
+
+/* ── LAVENDER ── */
+html.theme-lavender {
+  --bg:         #0d0b1a;
+  --bg-sidebar: #130f22;
+  --bg-card:    #1a142e;
+  --bg-hover:   #231a3d;
+  --border:     rgba(167,139,250,0.18);
+  --txt:        #f5f0ff;
+  --txt2:       #c4b5fd;
+  --txt3:       #7c3aed;
+  --accent:     #a78bfa;
+  --accent2:    #e879f9;
+  --soft:       rgba(167,139,250,0.12);
+  --pop:        #180f2a;
+}
+
+/* ── WARM PARCHMENT ── */
+html.theme-parchment {
+  --bg:         #faf6f0;
+  --bg-sidebar: #1c1208;
+  --bg-card:    #ffffff;
+  --bg-hover:   #f0e8dc;
+  --border:     rgba(120,80,20,0.15);
+  --txt:        #1c1208;
+  --txt2:       #78350f;
+  --txt3:       #c9b8a2;
+  --accent:     #d97706;
+  --accent2:    #fbbf24;
+  --soft:       rgba(217,119,6,0.1);
+  --pop:        #fff9f0;
+}
+
+/* ── NEON NOIR ── */
+html.theme-neon {
+  --bg:         #070707;
+  --bg-sidebar: #050505;
+  --bg-card:    #0d0d0d;
+  --bg-hover:   #111;
+  --border:     rgba(0,255,136,0.12);
+  --txt:        #e0ffe0;
+  --txt2:       #00ff88;
+  --txt3:       #1a4d2e;
+  --accent:     #00ff88;
+  --accent2:    #00e5ff;
+  --soft:       rgba(0,255,136,0.08);
+  --pop:        #0a0a0a;
+}
+
+/* ── FROSTED LIGHT ── */
+html.theme-frosted {
+  --bg:         #eef2ff;
+  --bg-sidebar: rgba(255,255,255,0.7);
+  --bg-card:    rgba(255,255,255,0.8);
+  --bg-hover:   rgba(255,255,255,0.9);
+  --border:     rgba(99,102,241,0.15);
+  --txt:        #1e1b4b;
+  --txt2:       #4338ca;
+  --txt3:       #a5b4fc;
+  --accent:     #6366f1;
+  --accent2:    #ec4899;
+  --soft:       rgba(99,102,241,0.1);
+  --pop:        rgba(255,255,255,0.85);
+}
+
+/* ── BRUTALIST MONO ── */
+html.theme-brutalist {
+  --bg:         #f5f0e8;
+  --bg-sidebar: #1a1a1a;
+  --bg-card:    #ffffff;
+  --bg-hover:   #ece7df;
+  --border:     rgba(26,26,26,0.2);
+  --txt:        #1a1a1a;
+  --txt2:       #333;
+  --txt3:       #999;
+  --accent:     #1a1a1a;
+  --accent2:    #444;
+  --soft:       rgba(26,26,26,0.06);
+  --pop:        #f5f0e8;
+}
+
+/* ── CORAL SUNSET ── */
+html.theme-coral {
+  --bg:         #0d1117;
+  --bg-sidebar: #0a0808;
+  --bg-card:    #111827;
+  --bg-hover:   #1f2937;
+  --border:     rgba(255,107,107,0.15);
+  --txt:        #fff5f5;
+  --txt2:       #fca5a5;
+  --txt3:       #7f1d1d;
+  --accent:     #ff6b6b;
+  --accent2:    #ffd93d;
+  --soft:       rgba(255,107,107,0.1);
+  --pop:        #0d0808;
+}
+
+/* ── DEEP OCEAN ── */
+html.theme-ocean {
+  --bg:         #010d12;
+  --bg-sidebar: #021820;
+  --bg-card:    #031d26;
+  --bg-hover:   #042530;
+  --border:     rgba(6,182,212,0.12);
+  --txt:        #e0f7fa;
+  --txt2:       #67e8f9;
+  --txt3:       #164e63;
+  --accent:     #06b6d4;
+  --accent2:    #0ea5e9;
+  --soft:       rgba(6,182,212,0.1);
+  --pop:        #021015;
+}
+
+/* ── HUD COMMAND CENTER ── */
+html.theme-hud {
+  --bg:         #000814;
+  --bg-sidebar: #000d1f;
+  --bg-card:    #001428;
+  --bg-hover:   #001e38;
+  --border:     rgba(0,180,255,0.15);
+  --txt:        #e0f4ff;
+  --txt2:       #00b4ff;
+  --txt3:       #003355;
+  --accent:     #00b4ff;
+  --accent2:    #00e5ff;
+  --soft:       rgba(0,180,255,0.08);
+  --pop:        #000d1f;
+}
+
+/* ── CYBERPUNK SPLIT ── */
+html.theme-cyberpunk {
+  --bg:         #0a0008;
+  --bg-sidebar: #050003;
+  --bg-card:    #0d0009;
+  --bg-hover:   #150010;
+  --border:     rgba(255,0,200,0.15);
+  --txt:        #fff0fe;
+  --txt2:       #ff80eb;
+  --txt3:       #5c0052;
+  --accent:     #ff00c8;
+  --accent2:    #ffdc00;
+  --soft:       rgba(255,0,200,0.08);
+  --pop:        #080006;
+}
+
+/* ── HOLOGRAPHIC ── */
+html.theme-holo {
+  --bg:         #080010;
+  --bg-sidebar: #0d0018;
+  --bg-card:    #120020;
+  --bg-hover:   #180028;
+  --border:     rgba(200,100,255,0.15);
+  --txt:        #f0e0ff;
+  --txt2:       #c080ff;
+  --txt3:       #4a0080;
+  --accent:     #c080ff;
+  --accent2:    #ff80c8;
+  --soft:       rgba(200,100,255,0.1);
+  --pop:        #0d0018;
+}
+
+/* ── TOKYO NIGHT ── */
+html.theme-tokyo {
+  --bg:         #0d0d1a;
+  --bg-sidebar: #0a0a15;
+  --bg-card:    #13132a;
+  --bg-hover:   #1a1a35;
+  --border:     rgba(255,107,157,0.12);
+  --txt:        #ffd6e7;
+  --txt2:       #ff6b9d;
+  --txt3:       #6b1040;
+  --accent:     #ff6b9d;
+  --accent2:    #c44dff;
+  --soft:       rgba(255,107,157,0.1);
+  --pop:        #0d0d20;
+}
+
+/* ── LUXE OBSIDIAN ── */
+html.theme-obsidian {
+  --bg:         #050403;
+  --bg-sidebar: #080603;
+  --bg-card:    #0c0a05;
+  --bg-hover:   #110e07;
+  --border:     rgba(180,140,60,0.12);
+  --txt:        #f5e6d3;
+  --txt2:       #e8c97a;
+  --txt3:       #6b520f;
+  --accent:     #b48c3c;
+  --accent2:    #e8c97a;
+  --soft:       rgba(180,140,60,0.08);
+  --pop:        #080603;
+}
+
+/* ── RETRO SYNTHWAVE ── */
+html.theme-synthwave {
+  --bg:         #0c0018;
+  --bg-sidebar: #08000f;
+  --bg-card:    #110020;
+  --bg-hover:   #18002e;
+  --border:     rgba(255,0,128,0.15);
+  --txt:        #ffe0f0;
+  --txt2:       #ff80c8;
+  --txt3:       #5c0040;
+  --accent:     #ff0080;
+  --accent2:    #00c8ff;
+  --soft:       rgba(255,0,128,0.08);
+  --pop:        #0c0018;
+}
+
+/* ── SAGE & STONE ── */
+html.theme-sage {
+  --bg:         #0e1210;
+  --bg-sidebar: #0a0f0c;
+  --bg-card:    #111a14;
+  --bg-hover:   #16221a;
+  --border:     rgba(134,188,120,0.12);
+  --txt:        #c8dfc0;
+  --txt2:       #86bc78;
+  --txt3:       #2d5c25;
+  --accent:     #4a7c59;
+  --accent2:    #86bc78;
+  --soft:       rgba(134,188,120,0.08);
+  --pop:        #0a0f0c;
+}
+
+/* ── CRIMSON ACADEMIC ── */
+html.theme-crimson {
+  --bg:         #f8f4ef;
+  --bg-sidebar: #2d0a0a;
+  --bg-card:    #ffffff;
+  --bg-hover:   #fdf8f4;
+  --border:     rgba(139,0,0,0.15);
+  --txt:        #1a0505;
+  --txt2:       #8b0000;
+  --txt3:       #d4c4b4;
+  --accent:     #dc143c;
+  --accent2:    #8b0000;
+  --soft:       rgba(220,20,60,0.08);
+  --pop:        #f8f4ef;
+}
+
+/* ── SAKURA ── */
+html.theme-sakura {
+  --bg:         #fdf2f8;
+  --bg-sidebar: #ffffff;
+  --bg-card:    #ffffff;
+  --bg-hover:   #fce7f3;
+  --border:     rgba(236,72,153,0.12);
+  --txt:        #500724;
+  --txt2:       #9d174d;
+  --txt3:       #f9a8d4;
+  --accent:     #ec4899;
+  --accent2:    #f472b6;
+  --soft:       rgba(236,72,153,0.08);
+  --pop:        #fdf2f8;
+}
+
+/* ── FOREST ── */
+html.theme-forest {
+  --bg:         #060f08;
+  --bg-sidebar: #091410;
+  --bg-card:    #0d1f14;
+  --bg-hover:   #122b1c;
+  --border:     rgba(34,197,94,0.15);
+  --txt:        #f0fdf4;
+  --txt2:       #86efac;
+  --txt3:       #16a34a;
+  --accent:     #22c55e;
+  --accent2:    #4ade80;
+  --soft:       rgba(34,197,94,0.1);
+  --pop:        #0a1a0e;
+}
+
+/* ── LIGHT THEME ── */
+html.theme-light {
+  --bg:         #f8faff;
+  --bg-sidebar: #ffffff;
+  --bg-card:    #ffffff;
+  --bg-hover:   #f1f5f9;
+  --border:     rgba(0,0,0,0.08);
+  --txt:        #0f172a;
+  --txt2:       #475569;
+  --txt3:       #94a3b8;
+  --accent:     #6366f1;
+  --accent2:    #8b5cf6;
+  --soft:       rgba(99,102,241,0.1);
+  --pop:        #f8faff;
+}
+
+body {
+  background: var(--bg);
+  color: var(--txt);
+  font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, sans-serif;
+}
+
+.input {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--txt);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.15s;
+  font-family: inherit;
+}
+.input:focus { border-color: var(--accent); }
+.input::placeholder { color: var(--txt3); }
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+}
+
+.btn-blue {
+  background: var(--accent);
+  color: white;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  font-family: inherit;
+}
+.btn-blue:hover { opacity: 0.88; }
+.btn-blue:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Animations */
+@keyframes spin { to { transform: rotate(360deg) } }
+
+/* Math */
+.math-display { overflow-x: auto; padding: 0.5rem 0; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+
+/* Prose for markdown */
+.prose p { margin-bottom: 0.6rem; }
+.prose p:last-child { margin-bottom: 0; }
+.prose ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 0.6rem; }
+.prose ol { list-style: decimal; padding-left: 1.25rem; margin-bottom: 0.6rem; }
+.prose li { margin-bottom: 0.25rem; }
+.prose strong { color: var(--txt); font-weight: 600; }
+.prose code { background: var(--bg-hover); color: #34d399; padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+.prose h1, .prose h2, .prose h3 { color: var(--txt); font-weight: 700; margin: 0.75rem 0 0.4rem; }
